@@ -1833,3 +1833,54 @@ reads "Trends", its tooltip "Open this machine in Trends" (the phone's "Trend" b
 (copy of the App UI catalogue): the `analyzer` row's label is "Trends". Internal names stay (`analyzerState` setting,
 `analyzerKeys`, key `analyzer`, state `analytics`). e2e reads the new tooltip. `npm test` 581 pass, `npm run test:e2e`
 all passed; built and deployed to LOCAL (`deploy-node.mjs --go`, skipAppDashboard).
+
+### D-100 Machine bar always one line with a "More" menu; the Builder's right panel keeps its scroll position (26 Nov 2026; Akshay items 32 and 34; item 33 checked)
+
+**Item 32** ("on some dashboards the buttons at the top fit on one line, for some they go to a second line: uniform
+behaviour?"). Cause: the App UI side menu's banner CSS sets the bar to `flex-wrap:wrap` (U-096 / D-071 then aligned the
+second line), and the buttons went icon-only by a fixed 1100 px media query, so a long machine name, dashboard name or
+shift label ("Afternoon · 2:00 PM-10:00 PM") pushed the time window and buttons to a second line on some dashboards only.
+Now (`entries/renderer.ts`):
+- Above the phone layout (> 600 px and not `html.imx-mobile`) the bar is **one line** on every dashboard and width
+  (overrules the side menu's wrap with a more specific rule). The right-hand group never wraps.
+- `fitHead` (ResizeObserver on the bar and each of its parts; MutationObserver for buttons that come and go: the bar
+  drawn again, the ticket service answering later, licence / role changes) measures and folds step by step until the bar
+  fits: 1 the words "Time window" (clock + value stay), 2 icon-only buttons (tooltips unchanged), 3 the "Updated ..."
+  words (the dot keeps them as its tooltip; "Waiting for data…" now has one too), then the buttons one at a time into
+  **More** (three dots, the same icon set, tooltip "More actions"): Create playbook, Create ticket, Edit dashboard; then
+  the path line (org > site · dashboard) goes (f4, only where it shares the line); then Stops, Trends last. The time window
+  never folds; only when everything else is folded may it shrink (fmax). "Fits" = nothing overflows, the controls share
+  one line, the title keeps its text (up to 240 px) and the path at least 120 px. The fixed 1100 px / 720 px media
+  queries are gone (the measurement decides).
+- **More menu** (`openMoreMenu`): one `menuitem` per folded button, in priority order, with the button's icon, words and
+  tooltip; a click runs the button itself (same action, same checks); Edit dashboard opens its own menu under More; the
+  locked Create ticket (view-only role) is a disabled item with its reason. Keyboard: focus starts on the first item,
+  Up / Down / Home / End, Escape or Tab close and return focus to More; a click outside closes; one bar menu at a time
+  (shares the Edit dashboard menu's slot, closed when the bar is drawn again or the folded set changes). The app's card
+  look, light and dark; no toasts.
+- Phone layout (<= 600 px / `html.imx-mobile`): unchanged lines (title, path, then the controls); the controls line folds
+  the same way.
+- Exports `BAR_FOLD_ORDER`, `BAR_PRIMARY`, `foldOrder`, `openMoreMenu`; `render/icons.ts` `UI_ICON.more`.
+
+**Item 34** ("in the dashboard editor, when border colour, shadow, padding etc. is applied, the menu scrolls to the
+top"). Cause: every change redraws the right panel (`renderRight` replaces `.dbb-panel`), so its scroll position was lost.
+Now (`builder/builder.ts`): drawn again for the same panel (same tab and widget), it keeps the scroll position and the
+control in view: the control just used (or the first one showing) is put back at the same distance from the panel's top
+(the app's kit restyles selects a moment after a redraw and moved the content by 4 px), again on the next frame and after
+150 ms unless the user has scrolled meanwhile; the focused control is focused again (keyboard users stay on it;
+`controlSelector`). Covers the Style tab, the Dashboard (theme) tab, the Widget tab (a full redraw) and the Colours tab
+(after its async fill). Another tab or another widget still starts at the top.
+
+**Item 33** ("the Analyzer button should now say Charts"): kept as **Trends** (D-099, commit 1a97ff8: the button opens
+the Trends page, whose tabs are Charts and Overlays). Built into the library and shown on LOCAL (bar at 1920 px: "Trends",
+tooltip "Open this machine in Trends"; in More at narrow widths as "Trends").
+
+Checks: `tsc` clean; vitest **585 passed** (39 files; new `widgets/test/bar-fold.test.ts`: fold order, `controlSelector`);
+`npm run test:e2e` all passed (new: "D-100 (item 32)" bar fold / More menu / keyboard / Trends from More; "D-100 (item
+34)" Style / Dashboard / Widget tab controls keep the scroll; the D-063 test reads visible buttons only and checks one
+line at 1100 px instead of icon-only); built and deployed to LOCAL (`deploy-node.mjs --go`, skipAppDashboard).
+LOCAL checks (admin, app dashboard, Compressor 1 and Moulding Machine 1, light and dark): one line (64 px high, nothing overflowing) at 1920 / 1440 / 1280 / 1024; 1920: all five buttons with words; 1440 / 1280: icon-only, nothing folded; 1024: Compressor 1 folds Create ticket and Create playbook, Moulding Machine 1 (long name, shift label) also Edit dashboard and the path; 390 (phone layout): Compressor 1 shows Trends + More, Moulding Machine 1 only More with the shortened shift chip. More opens with focus on its first item, Escape closes it and gives focus back to More; no page errors.
+Editor on LOCAL (Builder from Compressor 1, nothing saved): Style tab border colour, shadow, padding, corner radius, value
+font, border by keyboard (focus kept on "Thick"); Dashboard tab shadow, card colour, density: scroll position and control
+position unchanged in light and dark (before the fix: back to 0).
+Help: the machine page Help article should mention the More menu (App UI Help content; not changed here).

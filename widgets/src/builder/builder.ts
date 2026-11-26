@@ -306,6 +306,8 @@ class Builder {
   /** Time and tag of the last `quiet` update; used to merge rapid edits into one undo step. */
   quietAt = 0;
   quietKey = '';
+  /** D-100: the right panel drawn last (tab + widget id): drawn again for the same one, it keeps its scroll position. */
+  panelKey = '';
   /** Messages shown in the Chat tab (UI only). */
   chatLog: { role: 'user' | 'assistant' | 'system'; text: string; changed?: chat.ChatResult['changed']; options?: string[] }[] = [];
   /** Conversation sent to the LLM on each turn. Reset when another dashboard is loaded. */
@@ -1317,6 +1319,19 @@ class Builder {
         ]
       : [['settings', 'Dashboard']];
     if (chatOn) tabs.push(['chat', 'Chat']);
+    // D-100 (Akshay item 34): a change in the panel (border colour, shadow, padding, any control) draws the panel
+    // again; the same panel (tab + widget) keeps its scroll position and the focused control instead of jumping to the top
+    const old = right.querySelector('.dbb-panel') as HTMLElement | null;
+    const panelKey = `${this.tab}|${w?.id ?? ''}`;
+    const same = !!old && this.panelKey === panelKey;
+    const keepTop = same ? old!.scrollTop : 0;
+    const act = document.activeElement as HTMLElement | null;
+    const focusSel = same && act && old!.contains(act) ? controlSelector(act) : null;
+    // the control in view (the one just used, else the first one showing) and its distance from the panel's top: the
+    // app's kit restyles selects a moment after a redraw, which moves the content by a few pixels; the control is put
+    // back where it was
+    const anchor = same ? panelAnchor(old!, focusSel) : null;
+    this.panelKey = panelKey;
     right.innerHTML = `${w ? `<div class="dbb-sel-h"><span class="ic">${ICON[w.type]}</span><div><div class="t">${esc(w.title || WIDGET_LABELS[w.type])}</div><div class="s">${WIDGET_LABELS[w.type]}</div></div><button class="dbb-btn icon sm" data-desel title="Back to dashboard settings">✕</button></div>` : ''}
       <div class="dbb-tabs">${tabs.map(([k, l]) => `<button class="dbb-tab ${this.tab === k ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="dbb-panel"></div>`;
     right.querySelectorAll<HTMLElement>('.dbb-tab').forEach((t) => (t.onclick = () => ((this.tab = t.dataset.tab as any), this.renderRight())));
@@ -1326,11 +1341,39 @@ class Builder {
       this.renderRight();
     });
     const panel = right.querySelector('.dbb-panel') as HTMLElement;
+    let done: unknown;
     if (this.tab === 'chat' && chatOn) this.renderChat(panel);
     else if (!w) this.renderTheme(panel);
     else if (this.tab === 'style') this.renderStyle(panel, w);
-    else if (this.tab === 'rules') this.renderRules(panel, w);
+    else if (this.tab === 'rules') done = this.renderRules(panel, w);
     else this.renderSettings(panel);
+    if (!same || this.tab === 'chat') return;
+    // the user scrolls (wheel, touch, keys, the scroll bar) before the last correction: leave it
+    let moved = false;
+    const stop = () => (moved = true);
+    for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) panel.addEventListener(ev, stop, { once: true, passive: true });
+    const place = () => {
+      if (!panel.isConnected || moved) return;
+      panel.scrollTop = keepTop;
+      const a = anchor && panel.querySelectorAll<HTMLElement>(anchor.sel);
+      if (a && a.length === 1) {
+        const d = a[0].getBoundingClientRect().top - panel.getBoundingClientRect().top - anchor!.off;
+        if (Math.abs(d) >= 1) panel.scrollTop += d;
+      }
+    };
+    place();
+    if (focusSel) {
+      const hits = panel.querySelectorAll<HTMLElement>(focusSel);
+      if (hits.length === 1) hits[0].focus({ preventScroll: true });
+    }
+    requestAnimationFrame(place);
+    setTimeout(place, 150);
+    // the Colours tab fills in after reading the latest values
+    if (done instanceof Promise)
+      void done.then(
+        () => place(),
+        () => undefined,
+      );
   }
 
   /** Dashboard tab: theme editor (D-019). Changes are quiet updates tagged 'theme'; null theme removes it. */
@@ -2681,6 +2724,38 @@ class Builder {
 
 // ---------- helpers ----------
 
+/**
+ * D-100: the control to keep in place when the right panel is drawn again: the focused one, else the first control
+ * showing in the panel; its selector (controlSelector) and its distance from the panel's top edge.
+ */
+function panelAnchor(panel: HTMLElement, focusSel: string | null): { sel: string; off: number } | null {
+  const top = panel.getBoundingClientRect().top;
+  const at = (e: Element) => e.getBoundingClientRect().top - top;
+  if (focusSel) {
+    const f = panel.querySelector(focusSel);
+    if (f && f.getClientRects().length) return { sel: focusSel, off: at(f) };
+  }
+  for (const e of panel.querySelectorAll('button, input, select, textarea')) {
+    const r = e.getBoundingClientRect();
+    if (!r.height || r.bottom <= top) continue;
+    const sel = controlSelector(e);
+    if (sel && panel.querySelectorAll(sel).length === 1) return { sel, off: at(e) };
+  }
+  return null;
+}
+
+/**
+ * D-100: a selector that finds the same control in the panel drawn again (its tag and data-* / name / type attributes;
+ * a segment button is found by its field and value), or null when it has none to go by.
+ */
+export function controlSelector(el: { tagName: string; attributes: ArrayLike<{ name: string; value: string }> }): string | null {
+  const q = (v: string) => v.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  const parts = Array.from(el.attributes)
+    .filter((a) => a.name.startsWith('data-') || a.name === 'name' || a.name === 'type')
+    .map((a) => (a.value === '' ? `[${a.name}]` : `[${a.name}="${q(a.value)}"]`));
+  if (!parts.some((p) => !p.startsWith('[type'))) return null;
+  return `${el.tagName.toLowerCase()}${parts.join('')}`;
+}
 
 /** Short summary of a chat change set, e.g. "Added 2 widgets, changed 1". Empty string if nothing changed. */
 function summarise(c: chat.ChatResult['changed']): string {

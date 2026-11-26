@@ -63,6 +63,8 @@ export const UI_ICON: Record<string, string> = {
   stops: S('<path d="M4 4v16h16"/><path d="M8 7v4"/><path d="M12 11v3"/><path d="M16 14v2"/><path d="M20 8l-3 3"/>'),
   /** D-068: the App UI side menu's Playbooks icon (clipboard with a play mark): the machine bar's Create playbook. */
   playbook: S('<path d="M9 4.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="3.5" rx="1"/><path d="m10.5 11 4 2.5-4 2.5z"/>'),
+  /** D-100: the machine bar's "More" (the buttons that do not fit): three dots, the same stroke set. */
+  more: S('<circle cx="5.5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="18.5" cy="12" r="1.1"/>'),
 };
 
 /** Tooltips of the title icons in the Style tab where the internal name is not the app's word (D-058: "alarm"). */

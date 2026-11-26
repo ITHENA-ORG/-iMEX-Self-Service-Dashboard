@@ -94,7 +94,6 @@ html.imx-menu-shift .dbb-rend .dbb-rhead .dbb-rbtn.locked:hover{background:rgba(
 .dbb-upd .d{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none}
 .dbb-upd.fresh .d{background:#0ca30c}
 .dbb-upd.old .d{background:#e8a317}
-@media (max-width:720px){.dbb-tw .k span{display:none}}
 @media (max-width:600px){.dbb-rend .dbb-rhead{flex-wrap:wrap;row-gap:6px}.dbb-rend .dbb-rhead .dbb-crumb{flex:1 1 100%}}
 html.imx-mobile .dbb-rend .dbb-rhead{flex-wrap:wrap;row-gap:6px;padding:8px 12px}
 html.imx-mobile .dbb-rend .dbb-rhead .dbb-crumb{flex:1 1 100%}
@@ -117,7 +116,6 @@ html.imx-mobile .dbb-rend .dbb-rhead .dbb-crumb{flex:1 1 100%}
 .dbb-rbtn:hover{background:var(--hover);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .dbb-rbtn:focus{outline:none}
 .dbb-rbtn:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
-@media (max-width:1100px){.dbb-rbtn{width:28px;padding:0}.dbb-rbtn span{display:none}}
 html.imx-menu-shift .dbb-rend .dbb-rhead .dbb-rbtn{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#FFFFFF}
 html.imx-menu-shift .dbb-rend .dbb-rhead .dbb-rbtn svg{color:var(--imx-a2,#7DD3FC)}
 html.imx-menu-shift .dbb-rend .dbb-rhead .dbb-rbtn:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.34)}
@@ -177,6 +175,34 @@ html.imx-menu-shift .dbb-rend .dbb-rhead .dbb-rhelp:focus-visible{outline:2px so
 .dbb-root.dbb-rend .dbb-rhead.dbb-wrap{padding-top:10px;padding-bottom:10px;row-gap:8px}
 .dbb-root.dbb-rend .dbb-rhead.dbb-wrap>.dbb-rright{flex:1 1 100%;margin-left:0;justify-content:flex-start}
 .dbb-root.dbb-rend .dbb-rhead.dbb-wrap>.dbb-rright>.dbb-rhelp{margin-left:auto}
+/* D-100 (Akshay item 32): above the phone layout the bar is ONE line on every dashboard and at every width (the app's
+   side menu lets it wrap: overruled here, so dbb-wrap only happens in the phone layout). The controls never wrap; what
+   does not fit is folded step by step (fitHead): f1 the "Time window" word, f2 icon-only buttons, f3 the "Updated"
+   words (dot + tooltip), then the buttons one at a time into "More" (lowest priority first; f4 hides the path
+   before Stops and Trends fold), fmax the time window may shrink. The phone layout (<= 600 px, html.imx-mobile) keeps its own lines; its controls line folds the same way. */
+@media (min-width:601px){html:not(.imx-mobile) .dbb-root.dbb-rend .dbb-rhead{flex-wrap:nowrap;row-gap:0}}
+.dbb-root.dbb-rend .dbb-rhead>.dbb-rright{flex:none;flex-wrap:nowrap}
+.dbb-root.dbb-rend .dbb-rhead>.dbb-crumb{flex-shrink:1000}
+html.imx-mobile .dbb-root.dbb-rend .dbb-rhead>.dbb-rright{flex-wrap:wrap}
+.dbb-root.dbb-rend .dbb-rhead.dbb-fmax>.dbb-rright{flex:0 1 auto;min-width:0}
+.dbb-root.dbb-rend .dbb-rhead.dbb-fmax .dbb-tw{flex:0 1 auto}
+.dbb-rhead.dbb-f1 .dbb-tw .k span{display:none}
+.dbb-rhead.dbb-f2 .dbb-ract .dbb-rbtn{width:28px;padding:0}
+.dbb-rhead.dbb-f2 .dbb-ract .dbb-rbtn span{display:none}
+html.imx-mobile .dbb-rhead.dbb-f2 .dbb-ract .dbb-rbtn{width:40px}
+.dbb-rhead.dbb-f3 .dbb-upd .t{display:none}
+.dbb-root.dbb-rend .dbb-rhead.dbb-f4>.dbb-crumb{display:none}
+.dbb-ract .dbb-rbtn.dbb-over,.dbb-ract .dbb-rbtn.dbb-rmore[hidden]{display:none !important}
+.dbb-rbtn.dbb-rmore{order:10;width:28px;padding:0}
+.dbb-rbtn.dbb-rmore[aria-expanded="true"]{background:var(--hover);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+html.imx-menu-shift .dbb-rend .dbb-rhead .dbb-rbtn.dbb-rmore[aria-expanded="true"]{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.34)}
+.dbb-rmenu.dbb-rmore-m{width:250px}
+.dbb-rmenu button.dbb-rm-it{justify-content:flex-start;gap:10px}
+.dbb-rmenu button.dbb-rm-it svg{color:var(--imx-p2,#1D4ED8)}
+html[data-imx-mode="dark"] .dbb-rmenu button.dbb-rm-it svg{color:var(--imx-p2,#9EC5F4)}
+.dbb-rmenu button.dbb-rm-it[aria-disabled="true"]{opacity:.55;cursor:default}
+.dbb-rmenu button.dbb-rm-it[aria-disabled="true"]:hover{background:transparent}
+html[data-imx-mode="dark"] .dbb-rmenu button.dbb-rm-it[aria-disabled="true"]:hover{background:transparent}
 .dbb-rhead-skel{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
 .dbb-rhead-skel .imx-skel{flex:none;height:14px}
 .dbb-dark .dbb-rhead-skel .imx-skel{--imx-skel1:rgba(255,255,255,.07);--imx-skel2:rgba(255,255,255,.13)}
@@ -469,6 +495,123 @@ export function openBarMenu(btn: HTMLButtonElement, m: BarMenu) {
   items()[0]?.focus();
 }
 
+/** D-100: the bar's priority: the first one folds into "More" first (Trends stays the longest; the time window never folds). */
+export const BAR_FOLD_ORDER = ['dbb-rpb', 'dbb-rtk', 'dbb-redit', 'dbb-rstops', 'dbb-ran'];
+/** D-100: the primary buttons: they fold only after the path (crumb) has made way. */
+export const BAR_PRIMARY = ['dbb-rstops', 'dbb-ran'];
+/** D-100: the bar buttons in folding order (unknown buttons first, then BAR_FOLD_ORDER). */
+export function foldOrder<T extends { classList: { contains(c: string): boolean } }>(btns: T[]): T[] {
+  const rank = (b: T) => BAR_FOLD_ORDER.findIndex((c) => b.classList.contains(c));
+  return btns.map((b, i) => ({ b, i, r: rank(b) })).sort((x, y) => x.r - y.r || x.i - y.i).map((x) => x.b);
+}
+
+/**
+ * D-100 (Akshay item 32): the bar's "More" menu: one menu item per folded button, in the bar's own order, with its icon,
+ * words and tooltip; a click runs the button itself (the same action); "Edit dashboard" opens its own menu under "More".
+ * A locked button (Create ticket for a view-only role) is a disabled item with its reason. Keyboard and closing as the
+ * Edit dashboard menu (Up / Down / Home / End, Escape or Tab back to "More", a click outside). Uses the barMenu slot:
+ * one bar menu open at a time.
+ */
+export function openMoreMenu(btn: HTMLButtonElement, folded: HTMLButtonElement[]) {
+  if (barMenu?.btn === btn) return barMenu.close(true);
+  closeBarMenu();
+  const el = document.createElement('div');
+  el.className = 'dbb-rmenu dbb-rmore-m';
+  el.setAttribute('role', 'menu');
+  el.setAttribute('aria-label', 'More actions');
+  const words = (b: HTMLButtonElement) => (b.querySelector('span')?.textContent ?? b.textContent ?? '').trim();
+  folded.forEach((src, i) => {
+    const it = document.createElement('button');
+    it.type = 'button';
+    it.setAttribute('role', 'menuitem');
+    it.className = 'dbb-rm-it';
+    it.dataset.i = String(i);
+    // the app's kit moves a hovered `title` to data-imx-tip (its own tooltip): read both
+    const tip = src.title || src.dataset.imxTip || src.getAttribute('aria-label') || '';
+    if (tip) it.title = tip; // the kit shows it as its own tooltip, as on the bar buttons
+    const locked = src.getAttribute('aria-disabled') === 'true';
+    if (locked) it.setAttribute('aria-disabled', 'true');
+    if (src.hasAttribute('aria-haspopup')) it.setAttribute('aria-haspopup', 'menu');
+    it.innerHTML = `${src.querySelector('svg')?.outerHTML ?? ''}<span class="t">${esc(words(src))}</span>`;
+    el.appendChild(it);
+  });
+  document.body.appendChild(el);
+  const items = () => [...el.querySelectorAll<HTMLButtonElement>('button')];
+  const place = () => {
+    if (!btn.isConnected) return close(false);
+    const r = btn.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = window.innerHeight;
+    el.style.maxHeight = '';
+    const h = el.offsetHeight;
+    const w = el.offsetWidth;
+    let top = r.bottom + 6;
+    if (top + h > vh - 8 && r.top - 6 - h >= 8) top = r.top - 6 - h;
+    top = Math.max(8, top);
+    el.style.top = `${Math.round(top)}px`;
+    el.style.left = `${Math.round(Math.max(8, Math.min(vw - w - 8, r.right - w)))}px`;
+    el.style.maxHeight = `${Math.max(120, vh - top - 8)}px`;
+  };
+  const onKey = (e: KeyboardEvent) => {
+    const list = items();
+    const i = list.indexOf(document.activeElement as HTMLButtonElement);
+    const go = (n: number) => {
+      e.preventDefault();
+      list[(n + list.length) % list.length]?.focus();
+    };
+    if (e.key === 'Escape' || e.key === 'Tab') {
+      e.preventDefault();
+      e.stopPropagation();
+      close(true);
+    } else if (e.key === 'ArrowDown') go(i + 1);
+    else if (e.key === 'ArrowUp') go(i < 0 ? -1 : i - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(-1);
+  };
+  const onOutKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && !el.contains(document.activeElement)) close(document.activeElement === btn);
+  };
+  const onDown = (e: Event) => {
+    const t = e.target as Node;
+    if (!el.contains(t) && !btn.contains(t)) close(false);
+  };
+  const onMove = () => place();
+  function close(focus = false) {
+    if (barMenu?.el !== el) return;
+    barMenu = null;
+    el.remove();
+    btn.setAttribute('aria-expanded', 'false');
+    el.removeEventListener('keydown', onKey);
+    window.removeEventListener('keydown', onOutKey, true);
+    document.removeEventListener('mousedown', onDown, true);
+    document.removeEventListener('touchstart', onDown, true);
+    window.removeEventListener('resize', onMove);
+    window.removeEventListener('scroll', onMove, true);
+    if (focus && btn.isConnected) btn.focus();
+  }
+  el.addEventListener('click', (e) => {
+    const it = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!it || it.getAttribute('aria-disabled') === 'true') return;
+    const src = folded[Number(it.dataset.i)];
+    close(false);
+    if (!src) return;
+    // a button with its own menu (Edit dashboard) opens that menu under "More"; every other one runs its own click
+    const openAt = (src as any).__dbbOpenAt as ((anchor: HTMLButtonElement) => void) | undefined;
+    if (openAt) openAt(btn);
+    else src.click();
+  });
+  barMenu = { el, btn, close };
+  btn.setAttribute('aria-expanded', 'true');
+  el.addEventListener('keydown', onKey);
+  window.addEventListener('keydown', onOutKey, true);
+  document.addEventListener('mousedown', onDown, true);
+  document.addEventListener('touchstart', onDown, true);
+  window.addEventListener('resize', onMove);
+  window.addEventListener('scroll', onMove, true);
+  place();
+  items()[0]?.focus();
+}
+
 /** D-061 (A-046): the refusal of a write to a view-only role, in the AI pages' words (AIML.VIEW_ONLY). */
 export const VIEW_ONLY = 'Your role can view only';
 /**
@@ -556,29 +699,119 @@ export function init(tbCtx: any) {
   // D-071 (U-096): a bar too narrow for one line puts the time window and the buttons on a second line; that line
   // starts under the title (left-aligned, the "?" at its right end) instead of hanging right-aligned under it. The class
   // dbb-wrap is set by measuring the one-line layout (no class) after every size or content change of the bar.
+  // D-100 (Akshay item 32): above the phone layout the bar is always ONE line. fitHead tries the steps in turn until the
+  // bar fits: 0 everything; 1 no "Time window" word; 2 icon-only buttons; 3 no "Updated" words (dot + tooltip); then
+  // the buttons one at a time into "More" (foldOrder: Create playbook, Create ticket, Edit dashboard; then the path
+  // goes (f4, only where it shares the line); then Stops, Trends);
+  // last, the time window may shrink (fmax). "Fits" = nothing overflows, the controls share one line and the title and
+  // path keep a readable width (or their whole text). Run on every size change of the bar or its parts and when a
+  // button comes or goes (licence, role, the ticket service).
   let fitRaf = 0;
+  let foldSig = '';
+  const FIT_STEPS = ['dbb-f1', 'dbb-f2', 'dbb-f3'];
   const fitHead = () => {
     fitRaf = 0;
     const right = head.querySelector(':scope > .dbb-rright') as HTMLElement | null;
+    const box = right?.querySelector(':scope > .dbb-ract') as HTMLElement | null;
+    head.classList.remove('dbb-wrap', 'dbb-fmax', 'dbb-f4', ...FIT_STEPS);
+    if (!right) return;
+    const btns = box ? foldOrder([...box.querySelectorAll<HTMLButtonElement>(':scope > .dbb-rbtn:not(.dbb-rmore)')]) : [];
+    let more = box?.querySelector<HTMLButtonElement>(':scope > .dbb-rmore') ?? null;
+    if (btns.length && box && !more) {
+      more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'dbb-rbtn dbb-rmore';
+      more.title = 'More actions';
+      more.setAttribute('aria-label', 'More actions');
+      more.setAttribute('aria-haspopup', 'menu');
+      more.setAttribute('aria-expanded', 'false');
+      more.innerHTML = UI_ICON.more;
+      more.hidden = true;
+      more.addEventListener('click', () => {
+        const folded = [...box.querySelectorAll<HTMLButtonElement>(':scope > .dbb-rbtn.dbb-over')];
+        if (folded.length) openMoreMenu(more!, folded);
+      });
+      box.appendChild(more);
+    }
+    const mobile = document.documentElement.classList.contains('imx-mobile');
+    const mid = (r: DOMRect) => (r.top + r.bottom) / 2;
+    // drawn at all (display none = folded or hidden); a part squeezed to 0 px still counts (and fails its minimum)
+    const shown = (e: Element) => e.getClientRects().length > 0;
+    const fits = () => {
+      if (head.scrollWidth > head.clientWidth + 1 || right.scrollWidth > right.clientWidth + 1) return false;
+      const ref = right.querySelector(':scope > .dbb-tw') ?? [...right.children].find(shown);
+      if (!ref) return true;
+      const line = mid(ref.getBoundingClientRect());
+      const parts = [...right.children, ...(box ? [...box.children] : [])].filter((e) => e !== box && shown(e) && !(mobile && e.classList.contains('dbb-upd')));
+      if (parts.some((e) => Math.abs(mid(e.getBoundingClientRect()) - line) > 8)) return false;
+      // the title and the path on the controls' line keep 240 / 120 px (or their whole text)
+      for (const e of [...head.children] as HTMLElement[]) {
+        if (e === right || !shown(e) || Math.abs(mid(e.getBoundingClientRect()) - line) > 8) continue;
+        const min = e.classList.contains('dbb-rtitle') ? 240 : e.classList.contains('dbb-crumb') ? 120 : 0;
+        if (min && e.clientWidth + 1 < Math.min(e.scrollWidth, min)) return false;
+      }
+      return true;
+    };
+    // the path may go only where it shares the controls' line (not in the phone layout, where it has its own)
+    const crumbHelps = () => {
+      const c = head.querySelector(':scope > .dbb-crumb');
+      return !!c && !head.classList.contains('dbb-f4') && shown(c) && Math.abs(mid(c.getBoundingClientRect()) - mid(right.getBoundingClientRect())) <= 8;
+    };
+    btns.forEach((b) => b.classList.remove('dbb-over'));
+    if (more) more.hidden = true;
+    let folded = 0;
+    let ok = fits();
+    for (let s = 0; !ok && s < FIT_STEPS.length; s++) {
+      head.classList.add(FIT_STEPS[s]);
+      ok = fits();
+    }
+    // the secondary buttons first, then the path goes (f4), then Stops and Trends
+    const primary = btns.filter((b) => BAR_PRIMARY.some((c) => b.classList.contains(c))).length;
+    while (!ok && folded < btns.length) {
+      if (folded === btns.length - primary && crumbHelps()) {
+        head.classList.add('dbb-f4');
+        ok = fits();
+        continue;
+      }
+      btns[folded++].classList.add('dbb-over');
+      if (more) more.hidden = false;
+      ok = fits();
+    }
+    if (!ok && crumbHelps()) {
+      head.classList.add('dbb-f4');
+      ok = fits();
+    }
+    if (!ok) head.classList.add('dbb-fmax');
+    // a menu of "More" that no longer matches the folded buttons closes
+    const sig = btns.slice(0, folded).map((b) => b.className).join('|');
+    if (sig !== foldSig && barMenu && more && barMenu.btn === more) barMenu.close(false);
+    foldSig = sig;
+    // the phone layout: the controls' line under the title starts at its left edge (D-071)
     const first = head.firstElementChild as HTMLElement | null;
-    head.classList.remove('dbb-wrap');
-    if (!right || !first || first === right) return;
-    head.classList.toggle('dbb-wrap', right.getBoundingClientRect().top >= first.getBoundingClientRect().bottom - 1);
+    if (first && first !== right) head.classList.toggle('dbb-wrap', right.getBoundingClientRect().top >= first.getBoundingClientRect().bottom - 1);
   };
   const scheduleFit = () => {
     if (!fitRaf) fitRaf = requestAnimationFrame(fitHead);
   };
   const headRO = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleFit) : null;
+  // every part of the bar: a part that grows (status word, "Updated 2 min ago", the window's name) may need a fold
   const watchHead = () => {
     if (!headRO) return;
     headRO.disconnect();
     headRO.observe(head);
     const right = head.querySelector(':scope > .dbb-rright');
-    if (right) headRO.observe(right);
+    for (const e of [...head.children, ...(right ? [...right.children] : [])]) headRO.observe(e);
     scheduleFit();
   };
-  const headMO = typeof MutationObserver !== 'undefined' ? new MutationObserver(watchHead) : null;
-  headMO?.observe(head, { childList: true });
+  // buttons come and go (bar drawn again, the ticket service answers later, licence / role): only the bar, its
+  // right-hand group and the buttons' box count (not the ticking "Updated" words)
+  const headMO =
+    typeof MutationObserver !== 'undefined'
+      ? new MutationObserver((ms) => {
+          if (ms.some((m) => m.type === 'childList' && (m.target === head || (m.target as Element).classList?.contains('dbb-rright') || (m.target as Element).classList?.contains('dbb-ract')))) watchHead();
+        })
+      : null;
+  headMO?.observe(head, { childList: true, subtree: true });
   watchHead();
 
   // (Re)loads from the dashboard state: a DEVICE entity -> showDevice; else a `dbbDashboardId` state
@@ -888,7 +1121,9 @@ export function init(tbCtx: any) {
         const ctx = await userContextFor(tbCtx, where.deviceId ?? null, true);
         openBuilder({ ctx, deviceId: where.deviceId ?? null, dashboardId: startNew ? null : where.dashboardId ?? null, startNew, chatEnabled: tbCtx.settings?.chatEnabled !== false, onClose: (ch) => ch && notifyChanged() });
       }).catch((e: any) => toast(root, friendlyError(e, 'open the Dashboard Builder'), 'err'));
-    b.addEventListener('click', () => openBarMenu(b, { acts, onNew: (x) => builder(x, true), onBuilder: (x) => builder(x, false) }));
+    const open = (anchor: HTMLButtonElement) => openBarMenu(anchor, { acts, onNew: (x) => builder(x, true), onBuilder: (x) => builder(x, false) });
+    b.addEventListener('click', () => open(b));
+    (b as any).__dbbOpenAt = open; // D-100: from "More" (folded), the menu opens under "More"
     box.appendChild(b);
   }
 
@@ -1183,7 +1418,7 @@ export function init(tbCtx: any) {
     if (!ts) {
       t.textContent = 'Waiting for data…';
       el.className = 'dbb-upd';
-      el.removeAttribute('title');
+      el.title = 'Waiting for data…'; // D-100: the words may be folded (f3): the dot keeps them as its tooltip
       return;
     }
     const age = Date.now() - ts;

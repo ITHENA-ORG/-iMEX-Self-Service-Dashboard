@@ -2399,7 +2399,7 @@ test('D-063: "?" Help for this page at the right end of the machine bar and the 
       const h = document.querySelector('.dbb-rhead');
       const b = h.querySelector('.dbb-rhelp');
       const r = b.getBoundingClientRect();
-      const others = [...h.querySelectorAll('.dbb-rbtn, .dbb-tw')].map((x) => x.getBoundingClientRect());
+      const others = [...h.querySelectorAll('.dbb-rbtn, .dbb-tw')].filter((x) => x.getClientRects().length).map((x) => x.getBoundingClientRect()); // D-100: not the folded ones
       const s = getComputedStyle(b);
       return {
         last: (h.querySelector(':scope > .dbb-rright') ?? h).lastElementChild === b, // D-071: the last item of the right-hand group
@@ -2411,7 +2411,7 @@ test('D-063: "?" Help for this page at the right end of the machine bar and the 
         color: s.color,
         rightmost: others.every((o) => o.right <= r.left + 1 && Math.abs(o.top + o.height / 2 - (r.top + r.height / 2)) < 20),
         fits: h.scrollWidth <= h.clientWidth + 1,
-        iconOnly: [...h.querySelectorAll('.dbb-rbtn span')].every((x) => getComputedStyle(x).display === 'none'),
+        oneLine: !h.classList.contains('dbb-wrap'),
       };
     });
   let g = await geo();
@@ -2422,8 +2422,8 @@ test('D-063: "?" Help for this page at the right end of the machine bar and the 
   await t.page.setViewportSize({ width: 1100, height: 800 });
   await t.page.waitForTimeout(300);
   g = await geo();
-  ok(g.iconOnly && g.fits && g.rightmost, `1100 px: the bar buttons stay icon-only, the "?" at the right end: ${JSON.stringify(g)}`);
-  // D-071 (U-096): too narrow for one line: the time window and the buttons on a second line from the title's left edge, the "?" at its right end
+  ok(g.oneLine && g.fits && g.rightmost, `1100 px: one line (D-100), the "?" at the right end: ${JSON.stringify(g)}`);
+  // D-071 (U-096) / D-100: the phone layout (<= 600 px): the time window and the buttons on a line of their own from the title's left edge, the "?" at its right end
   await t.page.setViewportSize({ width: 560, height: 800 });
   await t.page.waitForTimeout(400);
   const w2 = await t.b(() => { const h = document.querySelector('.dbb-rhead'), r = h.querySelector(':scope > .dbb-rright'), f = h.firstElementChild, b = h.querySelector('.dbb-rhelp'); const rr = r.getBoundingClientRect(), fr = f.getBoundingClientRect(), br = b.getBoundingClientRect(), hr = h.getBoundingClientRect(); return { wrap: h.classList.contains('dbb-wrap'), below: rr.top >= fr.bottom - 1, left: Math.abs(rr.left - fr.left) <= 1, helpRight: Math.abs(hr.right - parseFloat(getComputedStyle(h).paddingRight) - br.right) <= 2 }; });
@@ -2634,6 +2634,132 @@ test('D-096 machine page: a Viewer (Crew roster Hidden) sees the shift and the n
 });
 
 
+
+test('D-100 (item 34): the right panel keeps its scroll position after a change (Style, Dashboard and Widget tabs, every control kind)', async (t) => {
+  await t.page.setViewportSize({ width: 1280, height: 640 });
+  await t.addWidget('value');
+  await t.click('.dbb-right .dbb-tab[data-tab="style"]');
+  // scrolls the control into the middle of the panel, changes it without Playwright's own scrolling, waits for the redraw
+  const keep = (sel, act) =>
+    t.b(
+      async ([sel, act]) => {
+        const p = document.querySelector('.dbb-right .dbb-panel');
+        const el = p.querySelector(sel);
+        if (!el) return { missing: sel };
+        el.scrollIntoView({ block: 'center' });
+        const before = Math.round(p.scrollTop);
+        if (act === 'click') el.click();
+        else {
+          el.value = act === "opt1" ? el.options[1].value : act;
+          el.dispatchEvent(new Event(el.type === 'color' || el.type === 'range' ? 'input' : 'change', { bubbles: true }));
+        }
+        await new Promise((r) => setTimeout(r, 700));
+        const p2 = document.querySelector('.dbb-right .dbb-panel');
+        return { before, after: Math.round(p2.scrollTop), redrawn: !p2.contains(el) };
+      },
+      [sel, act],
+    );
+  const cases = [
+    ['[data-seg="shadow"][data-v="strong"]', 'click'],
+    ['[data-seg="padding"][data-v="roomy"]', 'click'],
+    ['[data-seg="border"][data-v="thick"]', 'click'],
+    ['input[data-st="borderColor"]', '#cc3300'],
+    ['input[data-st="radius"]', '20'],
+    ['select[data-st="valueFont"]', 'Roboto'],
+    ['[data-footer]', 'Source: PLC'],
+  ];
+  for (const [sel, act] of cases) {
+    const r = await keep(sel, act);
+    ok(!r.missing && r.before > 40 && r.redrawn && Math.abs(r.after - r.before) <= 1, `Style ${sel}: ${JSON.stringify(r)}`);
+  }
+  const st = (await t.draft()).widgets.at(-1).settings.style;
+  eq([st.shadow, st.padding, st.border, st.borderColor, st.radius], ['strong', 'roomy', 'thick', '#cc3300', 20], 'the changes applied');
+  // the dashboard-level panel (nothing selected)
+  await t.click('.dbb-right [data-desel]');
+  for (const [sel, act] of [
+    ['[data-tseg="shadow"][data-v="strong"]', 'click'],
+    ['[data-tseg="density"][data-v="roomy"]', 'click'],
+    ['input[data-t="cardBg"]', '#fafafa'],
+    ['input[data-t="radius"]', '6'],
+  ]) {
+    const r = await keep(sel, act);
+    ok(!r.missing && r.before > 40 && Math.abs(r.after - r.before) <= 1, `Dashboard ${sel}: ${JSON.stringify(r)}`);
+  }
+  eq((await t.draft()).theme?.shadow, 'strong', 'the theme changed');
+  // another widget starts at the top
+  await t.addWidget('gauge');
+  eq(await t.b(() => Math.round(document.querySelector('.dbb-right .dbb-panel').scrollTop)), 0, 'a newly selected widget starts at the top');
+  // the Widget tab (a full redraw of the builder): a chart's aggregation
+  await t.addWidget('line');
+  const r = await keep('select[data-ap="agg"]', 'opt1');
+  ok(!r.missing && r.before > 40 && r.redrawn && Math.abs(r.after - r.before) <= 1, `Widget tab aggregation: ${JSON.stringify(r)}`);
+});
+
+test('D-100 (item 32): the machine bar is one line at every width; buttons that do not fit fold into More (order, menu, keyboard, actions)', async (t) => {
+  await t.page.close();
+  Object.assign(t, await open('dev=pc&shell=1&help=1'));
+  await seedTwoForPc(t);
+  await t.page.setViewportSize({ width: 1280, height: 800 });
+  await t.page.waitForSelector('.dbb-rhead .dbb-redit');
+  await t.page.waitForTimeout(400);
+  // the page widget in a narrower cell: the bar measures itself, not the window
+  const at = (w) =>
+    t.b(async (w) => {
+      document.querySelector('.dbb-rend').style.width = `${w}px`;
+      await new Promise((r) => setTimeout(r, 250));
+      const h = document.querySelector('.dbb-rhead');
+      const vis = (e) => e.getClientRects().length > 0;
+      const mid = (e) => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+      const tw = h.querySelector('.dbb-tw');
+      const parts = [...h.querySelectorAll('.dbb-rright > *, .dbb-ract > *')].filter((e) => vis(e) && !e.classList.contains('dbb-ract'));
+      return {
+        fits: h.scrollWidth <= h.clientWidth + 1,
+        oneLine: !h.classList.contains('dbb-wrap') && parts.every((e) => Math.abs(mid(e) - mid(tw)) <= 8) && Math.abs(mid(h.querySelector('.dbb-rtitle')) - mid(tw)) <= 8,
+        tw: vis(tw),
+        folded: [...h.querySelectorAll('.dbb-ract .dbb-over')].map((b) => b.classList.contains('dbb-redit') ? 'edit' : b.classList.contains('dbb-ran') ? 'trends' : b.className),
+        more: vis(h.querySelector('.dbb-rmore')),
+      };
+    }, w);
+  let r = await at(1260);
+  eq([r.fits, r.oneLine, r.tw, r.folded, r.more], [true, true, true, [], false], `wide: everything shown ${JSON.stringify(r)}`);
+  const seen = [];
+  for (const w of [900, 760, 640, 560, 480, 420]) {
+    r = await at(w);
+    ok(r.fits && r.oneLine && r.tw, `${w} px: one line, nothing overflows, the time window shown: ${JSON.stringify(r)}`);
+    ok(r.more === r.folded.length > 0, `${w} px: More only with folded buttons ${JSON.stringify(r)}`);
+    seen.push(r.folded.join(','));
+  }
+  ok(seen.includes('edit') && seen.includes('trends,edit') && !seen.includes('trends'), `Edit dashboard folds before Trends (bar order in the list): ${JSON.stringify(seen)}`);
+  // the More menu (Edit dashboard folded, Trends shown)
+  const w1 = [900, 760, 640, 560, 480, 420][seen.indexOf('edit')];
+  await at(w1);
+  await t.click('.dbb-rhead .dbb-rmore');
+  await t.page.waitForSelector('.dbb-rmore-m');
+  const m = await t.b(() => {
+    const el = document.querySelector('.dbb-rmore-m');
+    const more = document.querySelector('.dbb-rmore');
+    return { role: el.getAttribute('role'), items: [...el.querySelectorAll('button')].map((b) => [b.getAttribute('role'), b.textContent.trim(), b.title, !!b.querySelector('svg')]), focus: document.activeElement.textContent.trim(), exp: more.getAttribute('aria-expanded'), moreTip: more.title, moreAria: more.getAttribute('aria-label') };
+  });
+  eq(m, { role: 'menu', items: [['menuitem', 'Edit dashboard', 'Edit this dashboard, switch it, or build a new one', true]], focus: 'Edit dashboard', exp: 'true', moreTip: 'More actions', moreAria: 'More actions' }, 'the menu');
+  await t.page.keyboard.press('Escape');
+  eq(await t.b(() => [!!document.querySelector('.dbb-rmore-m'), document.activeElement.classList.contains('dbb-rmore'), document.querySelector('.dbb-rmore').getAttribute('aria-expanded')]), [false, true, 'false'], 'Escape closes, focus back on More');
+  await t.page.keyboard.press('Enter');
+  await t.page.waitForSelector('.dbb-rmore-m');
+  await t.page.mouse.click(5, 700);
+  eq(await t.b(() => !!document.querySelector('.dbb-rmore-m')), false, 'a click outside closes');
+  // Edit dashboard from More: its own menu opens under More
+  await t.click('.dbb-rhead .dbb-rmore');
+  await t.page.keyboard.press('Enter');
+  await t.page.waitForSelector('.dbb-rmenu:not(.dbb-rmore-m)');
+  eq(await t.b(() => [document.querySelector('.dbb-rmenu').getAttribute('aria-label'), document.querySelector('.dbb-rmore').getAttribute('aria-expanded'), !!document.querySelector('.dbb-rmenu [data-builder]')]), ['Edit dashboard', 'true', true], 'the Edit dashboard menu, anchored to More');
+  await t.page.keyboard.press('Escape');
+  // Trends from More runs the button's own action (opens the Trends page)
+  await at([900, 760, 640, 560, 480, 420][seen.indexOf('trends,edit')]);
+  await t.click('.dbb-rhead .dbb-rmore');
+  await t.page.click('.dbb-rmore-m button:has-text("Trends")');
+  await t.page.waitForTimeout(300);
+  eq(await t.b(() => window.__stateId()), 'analytics', 'Trends from More opens the Trends page');
+});
 
 // ------------------------------------------------------------------ run
 
