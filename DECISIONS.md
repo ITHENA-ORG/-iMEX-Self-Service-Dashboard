@@ -1825,3 +1825,11 @@ the Pune card, no role wording). Not on the server: the release needs the three 
   its hook (App UI pb-ai-chain.mjs) is part of our chain", server vs base no edit, 40 nodes same, "No change: the server chain
   already is the merged chain" -> no `--go` needed (chain stays v10); App UI `pb-ai-chain.mjs --check` on the server: hooked.
   The Control Centre package carries this chat chain (export of LOCAL, hook left out for `hookPbAi`).
+
+### D-099 The machine page bar's "Analyzer" button is now "Trends" (26 Nov 2026; Akshay, item 22; App UI U-241)
+
+The app's Analyzer page is renamed **Trends** (tabs Charts and Overlays). `renderer.ts`: the machine page bar button
+reads "Trends", its tooltip "Open this machine in Trends" (the phone's "Trend" button is unchanged). `core/perm.ts`
+(copy of the App UI catalogue): the `analyzer` row's label is "Trends". Internal names stay (`analyzerState` setting,
+`analyzerKeys`, key `analyzer`, state `analytics`). e2e reads the new tooltip. `npm test` 581 pass, `npm run test:e2e`
+all passed; built and deployed to LOCAL (`deploy-node.mjs --go`, skipAppDashboard).

@@ -1138,7 +1138,7 @@ test('machine page header: one line; machine name as the title (D-038, with the 
       acts: btns.length ? a.getBoundingClientRect() : null, btns: btns.map((b) => b.title), top: document.querySelector('.dbb-upd').getBoundingClientRect().top };
   });
   ok(/Newest data point on this dashboard: /.test(upd.title), `tooltip: ${upd.title}`);
-  ok(upd.btns.includes('Open this machine in the Analyzer'), `Analyzer button: ${upd.btns.join(', ')}`);
+  ok(upd.btns.includes('Open this machine in Trends'), `Trends button: ${upd.btns.join(', ')}`);
   ok(!upd.btns.includes('Create a ticket for this machine'), 'no Create ticket without the app ticket service');
   ok(upd.acts && upd.acts.left - upd.right <= 24 && upd.head - upd.acts.right <= 24 && Math.abs(upd.acts.top - upd.top) < 12, 'Updated, then the bar buttons, at the right end of the row');
 });

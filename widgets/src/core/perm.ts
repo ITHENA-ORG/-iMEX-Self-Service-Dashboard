@@ -116,7 +116,7 @@ export const CATALOGUE: CatalogueRow[] = [
   // App U-120: Stop reasons (ACT, after Playbooks); giving / changing a stop's reason moved here from the Losses row (ids
   // unchanged). A stored role saved before takes its level from the Losses row (SPLIT below)
   { key: 'stopreasons', label: 'Stop reasons', section: 'ACT', parent: null, states: ['stop_reasons'], levels: HVF, actions: [A('losses.reason', 'Give stop reasons'), A('losses.override', 'Change a stop reason someone else gave'), A('losses.entry', 'Enter shift figures'), A('losses.reasonsChart', 'See the stop reason breakdown')] }, // App U-172: + the stop reason breakdown
-  { key: 'analyzer', label: 'Analyzer', section: 'INSIGHTS', parent: null, states: ['analytics'], levels: HVF, actions: [A('analyzer.export', 'Export')] },
+  { key: 'analyzer', label: 'Trends', section: 'INSIGHTS', parent: null, states: ['analytics'], levels: HVF, actions: [A('analyzer.export', 'Export')] },
   { key: 'ai.forecast', label: 'Forecast', section: 'INSIGHTS', parent: 'AI Insights', states: ['aiml_forecast'], levels: HV, actions: [] },
   { key: 'ai.anomalies', label: 'Anomalies', section: 'INSIGHTS', parent: 'AI Insights', states: ['aiml_anomalies'], levels: HV, actions: [] },
   { key: 'ai.maintenance', label: 'Predictive maintenance', section: 'INSIGHTS', parent: 'AI Insights', states: ['aiml_maintenance'], levels: HV, actions: [] },

@@ -961,10 +961,10 @@ export function init(tbCtx: any) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'dbb-rbtn dbb-ran';
-      const tip = trend ? 'Show the trend of this machine' : 'Open this machine in the Analyzer';
+      const tip = trend ? 'Show the trend of this machine' : 'Open this machine in Trends';
       b.title = tip;
       b.setAttribute('aria-label', tip);
-      b.innerHTML = `${ICON_SVG.chart}<span>${trend ? 'Trend' : 'Analyzer'}</span>`;
+      b.innerHTML = `${ICON_SVG.chart}<span>${trend ? 'Trend' : 'Trends'}</span>`;
       b.addEventListener('click', async () => {
         const keys = analyzerKeys(shown, deviceId, node.profile, ctx.profileKeys[node.profile] ?? []);
         const t = analyzerTarget(tbCtx.settings?.analyzerState, deviceId, node, keys);
