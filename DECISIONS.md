@@ -1884,3 +1884,17 @@ Editor on LOCAL (Builder from Compressor 1, nothing saved): Style tab border col
 font, border by keyboard (focus kept on "Thick"); Dashboard tab shadow, card colour, density: scroll position and control
 position unchanged in light and dark (before the fix: back to 0).
 Help: the machine page Help article should mention the More menu (App UI Help content; not changed here).
+
+### D-101 One Alarm rules role row with personal / everyone actions; the old rows merged (26 Nov 2026; Akshay item 35; App UI U-248)
+
+The App UI's role catalogue has ONE **Alarm rules** row (`alertrules`, states `alert_management` and `custom_alert`,
+actions `alertrules.personal` "Add and change personal rules", `alertrules.everyone` "Change rules that tell everyone",
+`alertrules.export`) in place of Default rules (`alertrules.default`) and Custom rules (`alertrules.custom`).
+`widgets/src/core/perm.ts` follows: the row (parent "Alarm rules" as before), a MERGE step next to the U-120 split
+(exported `upgrade(perms, ticks)`, used by `cleanRole` (perms and actions), `effective` (perms and ticks) and `newKeys`:
+a stored role with no `alertrules` level takes it from the old rows, D Full -> Full; C Full -> View + personal + everyone
+(+ export if D was View with Export); D or C not hidden -> View (+ export as before); neither -> Hidden; the old keys stay
+stored; `newKeys` never lists `alertrules`), Supervisor template `alertrules` Full. `BASE_KEYS` unchanged.
+`widgets/test/perm-vectors.json` is the App UI's new file (byte for byte); `perm.test.ts` label check updated. No other
+Builder source reads the old keys (`widgets/harness/harness.js` is the e2e build output; `mirror-data/` are snapshots).
+Checks: `tsc` clean; vitest 585 passed (39 files). Nothing built or deployed.

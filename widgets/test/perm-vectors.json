@@ -310,24 +310,10 @@
    ]
   },
   {
-   "key": "alertrules.default",
+   "key": "alertrules",
    "section": "ADMIN",
    "states": [
-    "alert_management"
-   ],
-   "levels": [
-    "hidden",
-    "view",
-    "full"
-   ],
-   "actions": [
-    "alertrules.export"
-   ]
-  },
-  {
-   "key": "alertrules.custom",
-   "section": "ADMIN",
-   "states": [
+    "alert_management",
     "custom_alert"
    ],
    "levels": [
@@ -335,7 +321,11 @@
     "view",
     "full"
    ],
-   "actions": []
+   "actions": [
+    "alertrules.personal",
+    "alertrules.everyone",
+    "alertrules.export"
+   ]
   },
   {
    "key": "alertrules.grouping",
@@ -431,6 +421,8 @@
   "sitesmachines.structure",
   "playbooks.configure",
   "playbooks.automatic",
+  "alertrules.personal",
+  "alertrules.everyone",
   "alertrules.export",
   "ai.jobs"
  ],
@@ -470,8 +462,7 @@
     "crew": "full",
     "sitesmachines": "full",
     "machinecontrol": "full",
-    "alertrules.default": "full",
-    "alertrules.custom": "full",
+    "alertrules": "full",
     "alertrules.grouping": "full",
     "alertrules.templates": "full",
     "aisettings": "full",
@@ -504,6 +495,8 @@
     "sitesmachines.structure": true,
     "playbooks.configure": true,
     "playbooks.automatic": true,
+    "alertrules.personal": true,
+    "alertrules.everyone": true,
     "alertrules.export": true,
     "ai.jobs": true
    },
@@ -575,8 +568,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -609,6 +601,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -675,8 +669,7 @@
      "value": "view",
      "losses": "view",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -768,8 +761,7 @@
     "crew": "full",
     "sitesmachines": "full",
     "machinecontrol": "full",
-    "alertrules.default": "full",
-    "alertrules.custom": "full",
+    "alertrules": "full",
     "alertrules.grouping": "full",
     "alertrules.templates": "full",
     "aisettings": "full",
@@ -802,6 +794,8 @@
     "sitesmachines.structure": true,
     "playbooks.configure": true,
     "playbooks.automatic": true,
+    "alertrules.personal": true,
+    "alertrules.everyone": true,
     "alertrules.export": true,
     "ai.jobs": true
    },
@@ -962,8 +956,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -996,6 +989,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -1136,8 +1131,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -1170,6 +1164,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -1236,8 +1232,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -1340,8 +1335,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -1374,6 +1368,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -1441,7 +1437,7 @@
   },
   {
    "name": "the same as a JSON string",
-   "raw": "{\"v\":1,\"rev\":7,\"at\":1791205976606,\"by\":\"migration\",\"roles\":[{\"id\":\"admin\",\"name\":\"Admin\",\"builtIn\":true,\"locked\":true,\"desc\":\"Everything, including users and roles.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"full\",\"andon\":\"full\",\"spc\":\"full\",\"dashboards\":\"full\",\"playbooks\":\"full\",\"stopreasons\":\"full\",\"analyzer\":\"full\",\"ai.forecast\":\"view\",\"ai.anomalies\":\"view\",\"ai.maintenance\":\"view\",\"ai.relations\":\"full\",\"reports\":\"full\",\"energy\":\"full\",\"value\":\"full\",\"losses\":\"full\",\"users\":\"full\",\"crew\":\"full\",\"sitesmachines\":\"full\",\"machinecontrol\":\"full\",\"alertrules.default\":\"full\",\"alertrules.custom\":\"full\",\"alertrules.grouping\":\"full\",\"alertrules.templates\":\"full\",\"aisettings\":\"full\",\"config\":\"full\",\"licence\":\"full\"},\"actions\":{\"alarms.acknowledge\":true,\"andon.layout\":true,\"andon.boards\":true,\"dashboards.build\":true,\"dashboards.applyMany\":true,\"dashboards.deleteAny\":true,\"playbooks.run\":true,\"playbooks.write\":true,\"playbooks.edit\":true,\"playbooks.approve\":true,\"playbooks.pause\":true,\"playbooks.resume\":true,\"losses.reason\":true,\"losses.override\":true,\"losses.entry\":true,\"losses.reasonsChart\":true,\"analyzer.export\":true,\"ai.relations.edit\":true,\"reports.run\":true,\"reports.edit\":true,\"reports.schedule\":true,\"reports.settings\":true,\"sitesmachines.structure\":true,\"playbooks.configure\":true,\"playbooks.automatic\":true,\"alertrules.export\":true,\"ai.jobs\":true},\"manageRoles\":true,\"defaultScope\":[{\"id\":\"10c85640-c0be-11f1-add5-5db4ab3ed597\",\"type\":\"ASSET\",\"mode\":\"all\"}]},{\"id\":\"viewer\",\"name\":\"Viewer\",\"builtIn\":true,\"locked\":false,\"desc\":\"Read only.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"view\",\"playbooks\":\"view\",\"andon\":\"view\",\"spc\":\"view\",\"dashboards\":\"view\",\"analyzer\":\"view\",\"ai.forecast\":\"view\",\"ai.anomalies\":\"view\",\"ai.maintenance\":\"view\",\"ai.relations\":\"view\",\"reports\":\"view\",\"energy\":\"view\",\"value\":\"view\",\"losses\":\"view\"},\"actions\":{\"reports.run\":true},\"manageRoles\":false,\"defaultScope\":[]},{\"id\":\"r_sup001\",\"name\":\"Supervisor\",\"builtIn\":false,\"locked\":false,\"desc\":\"Runs the floor.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"full\",\"playbooks\":\"view\",\"andon\":\"full\",\"spc\":\"view\",\"dashboards\":\"view\",\"analyzer\":\"view\",\"ai.forecast\":\"view\",\"ai.anomalies\":\"view\",\"ai.maintenance\":\"view\",\"ai.relations\":\"full\",\"reports\":\"full\",\"energy\":\"view\",\"value\":\"view\",\"losses\":\"view\",\"users\":\"view\",\"alertrules.default\":\"full\",\"alertrules.custom\":\"full\",\"aisettings\":\"view\",\"config\":\"view\"},\"actions\":{\"dashboards.build\":true,\"dashboards.applyMany\":true},\"manageRoles\":false,\"defaultScope\":[]},{\"id\":\"r_op0001\",\"name\":\"Operator\",\"builtIn\":false,\"locked\":false,\"desc\":\"\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"view\",\"andon\":\"view\",\"dashboards\":\"view\",\"analyzer\":\"view\"},\"actions\":{\"alarms.acknowledge\":true},\"manageRoles\":false,\"defaultScope\":[{\"id\":\"10aba680-c0be-11f1-add5-5db4ab3ed597\",\"type\":\"ASSET\",\"mode\":\"all\"}]},{\"id\":\"r_lead01\",\"name\":\"Lead\",\"builtIn\":false,\"locked\":false,\"desc\":\"Manages users and roles.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"users\":\"full\",\"reports\":\"view\"},\"actions\":{\"reports.run\":true},\"manageRoles\":true,\"defaultScope\":[{\"id\":\"10cfa940-c0be-11f1-add5-5db4ab3ed597\",\"type\":\"ASSET\",\"mode\":\"all\"}]}]}",
+   "raw": "{\"v\":1,\"rev\":7,\"at\":1791205976606,\"by\":\"migration\",\"roles\":[{\"id\":\"admin\",\"name\":\"Admin\",\"builtIn\":true,\"locked\":true,\"desc\":\"Everything, including users and roles.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"full\",\"andon\":\"full\",\"spc\":\"full\",\"dashboards\":\"full\",\"playbooks\":\"full\",\"stopreasons\":\"full\",\"analyzer\":\"full\",\"ai.forecast\":\"view\",\"ai.anomalies\":\"view\",\"ai.maintenance\":\"view\",\"ai.relations\":\"full\",\"reports\":\"full\",\"energy\":\"full\",\"value\":\"full\",\"losses\":\"full\",\"users\":\"full\",\"crew\":\"full\",\"sitesmachines\":\"full\",\"machinecontrol\":\"full\",\"alertrules\":\"full\",\"alertrules.grouping\":\"full\",\"alertrules.templates\":\"full\",\"aisettings\":\"full\",\"config\":\"full\",\"licence\":\"full\"},\"actions\":{\"alarms.acknowledge\":true,\"andon.layout\":true,\"andon.boards\":true,\"dashboards.build\":true,\"dashboards.applyMany\":true,\"dashboards.deleteAny\":true,\"playbooks.run\":true,\"playbooks.write\":true,\"playbooks.edit\":true,\"playbooks.approve\":true,\"playbooks.pause\":true,\"playbooks.resume\":true,\"losses.reason\":true,\"losses.override\":true,\"losses.entry\":true,\"losses.reasonsChart\":true,\"analyzer.export\":true,\"ai.relations.edit\":true,\"reports.run\":true,\"reports.edit\":true,\"reports.schedule\":true,\"reports.settings\":true,\"sitesmachines.structure\":true,\"playbooks.configure\":true,\"playbooks.automatic\":true,\"alertrules.personal\":true,\"alertrules.everyone\":true,\"alertrules.export\":true,\"ai.jobs\":true},\"manageRoles\":true,\"defaultScope\":[{\"id\":\"10c85640-c0be-11f1-add5-5db4ab3ed597\",\"type\":\"ASSET\",\"mode\":\"all\"}]},{\"id\":\"viewer\",\"name\":\"Viewer\",\"builtIn\":true,\"locked\":false,\"desc\":\"Read only.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"view\",\"playbooks\":\"view\",\"andon\":\"view\",\"spc\":\"view\",\"dashboards\":\"view\",\"analyzer\":\"view\",\"ai.forecast\":\"view\",\"ai.anomalies\":\"view\",\"ai.maintenance\":\"view\",\"ai.relations\":\"view\",\"reports\":\"view\",\"energy\":\"view\",\"value\":\"view\",\"losses\":\"view\"},\"actions\":{\"reports.run\":true},\"manageRoles\":false,\"defaultScope\":[]},{\"id\":\"r_sup001\",\"name\":\"Supervisor\",\"builtIn\":false,\"locked\":false,\"desc\":\"Runs the floor.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"full\",\"playbooks\":\"view\",\"andon\":\"full\",\"spc\":\"view\",\"dashboards\":\"view\",\"analyzer\":\"view\",\"ai.forecast\":\"view\",\"ai.anomalies\":\"view\",\"ai.maintenance\":\"view\",\"ai.relations\":\"full\",\"reports\":\"full\",\"energy\":\"view\",\"value\":\"view\",\"losses\":\"view\",\"users\":\"view\",\"alertrules\":\"full\",\"aisettings\":\"view\",\"config\":\"view\"},\"actions\":{\"dashboards.build\":true,\"dashboards.applyMany\":true},\"manageRoles\":false,\"defaultScope\":[]},{\"id\":\"r_op0001\",\"name\":\"Operator\",\"builtIn\":false,\"locked\":false,\"desc\":\"\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"alarms\":\"view\",\"andon\":\"view\",\"dashboards\":\"view\",\"analyzer\":\"view\"},\"actions\":{\"alarms.acknowledge\":true},\"manageRoles\":false,\"defaultScope\":[{\"id\":\"10aba680-c0be-11f1-add5-5db4ab3ed597\",\"type\":\"ASSET\",\"mode\":\"all\"}]},{\"id\":\"r_lead01\",\"name\":\"Lead\",\"builtIn\":false,\"locked\":false,\"desc\":\"Manages users and roles.\",\"perms\":{\"sites\":\"view\",\"machines\":\"view\",\"users\":\"full\",\"reports\":\"view\"},\"actions\":{\"reports.run\":true},\"manageRoles\":true,\"defaultScope\":[{\"id\":\"10cfa940-c0be-11f1-add5-5db4ab3ed597\",\"type\":\"ASSET\",\"mode\":\"all\"}]}]}",
    "expect": {
     "source": "imexRoles",
     "rev": 7,
@@ -1547,8 +1543,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -1581,6 +1576,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -1709,8 +1706,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -1743,6 +1739,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -1828,8 +1826,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -1862,6 +1859,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -1971,8 +1970,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -2005,6 +2003,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -2114,8 +2114,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -2148,6 +2147,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -2203,8 +2204,7 @@
        "ai.relations": "full",
        "reports": "full",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -2246,8 +2246,7 @@
        "ai.relations": "full",
        "reports": "full",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -2295,8 +2294,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -2329,6 +2327,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -2508,8 +2508,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -2542,6 +2541,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -2661,6 +2662,158 @@
    }
   },
   {
+   "name": "U-248: a role stored with the two old alarm rule rows: Alarm rules filled in, the old rows kept, ticks from them",
+   "raw": {
+    "v": 1,
+    "rev": 5,
+    "roles": [
+     {
+      "id": "admin",
+      "name": "Admin",
+      "builtIn": true,
+      "locked": true,
+      "desc": "Everything, including users and roles.",
+      "perms": {
+       "sites": "view",
+       "machines": "view",
+       "alarms": "full",
+       "andon": "full",
+       "spc": "full",
+       "dashboards": "full",
+       "playbooks": "full",
+       "stopreasons": "full",
+       "analyzer": "full",
+       "ai.forecast": "view",
+       "ai.anomalies": "view",
+       "ai.maintenance": "view",
+       "ai.relations": "full",
+       "reports": "full",
+       "energy": "full",
+       "value": "full",
+       "losses": "full",
+       "users": "full",
+       "crew": "full",
+       "sitesmachines": "full",
+       "machinecontrol": "full",
+       "alertrules": "full",
+       "alertrules.grouping": "full",
+       "alertrules.templates": "full",
+       "aisettings": "full",
+       "config": "full",
+       "licence": "full"
+      },
+      "actions": {
+       "alarms.acknowledge": true,
+       "andon.layout": true,
+       "andon.boards": true,
+       "dashboards.build": true,
+       "dashboards.applyMany": true,
+       "dashboards.deleteAny": true,
+       "playbooks.run": true,
+       "playbooks.write": true,
+       "playbooks.edit": true,
+       "playbooks.approve": true,
+       "playbooks.pause": true,
+       "playbooks.resume": true,
+       "losses.reason": true,
+       "losses.override": true,
+       "losses.entry": true,
+       "losses.reasonsChart": true,
+       "analyzer.export": true,
+       "ai.relations.edit": true,
+       "reports.run": true,
+       "reports.edit": true,
+       "reports.schedule": true,
+       "reports.settings": true,
+       "sitesmachines.structure": true,
+       "playbooks.configure": true,
+       "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
+       "alertrules.export": true,
+       "ai.jobs": true
+      },
+      "manageRoles": true,
+      "defaultScope": []
+     },
+     {
+      "id": "viewer",
+      "name": "Viewer",
+      "builtIn": true,
+      "locked": false,
+      "desc": "Read only.",
+      "perms": {
+       "sites": "view",
+       "machines": "view",
+       "alarms": "view",
+       "playbooks": "view",
+       "andon": "view",
+       "spc": "view",
+       "dashboards": "view",
+       "analyzer": "view",
+       "ai.forecast": "view",
+       "ai.anomalies": "view",
+       "ai.maintenance": "view",
+       "ai.relations": "view",
+       "reports": "view",
+       "energy": "view",
+       "value": "view",
+       "losses": "view"
+      },
+      "actions": {
+       "reports.run": true
+      },
+      "manageRoles": false,
+      "defaultScope": []
+     },
+     {
+      "id": "r_old001",
+      "name": "Old",
+      "perms": {
+       "sites": "view",
+       "alertrules.default": "view",
+       "alertrules.custom": "full"
+      },
+      "actions": {
+       "alertrules.export": true
+      }
+     }
+    ]
+   },
+   "expect": {
+    "source": "imexRoles",
+    "rev": 5,
+    "ids": [
+     "admin",
+     "viewer",
+     "r_old001"
+    ],
+    "warnings": [],
+    "roles": {
+     "r_old001": {
+      "id": "r_old001",
+      "name": "Old",
+      "builtIn": false,
+      "locked": false,
+      "desc": "",
+      "perms": {
+       "sites": "view",
+       "alertrules.default": "view",
+       "alertrules.custom": "full",
+       "alertrules": "view"
+      },
+      "actions": {
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
+       "alertrules.export": true
+      },
+      "manageRoles": false,
+      "defaultScope": []
+     }
+    }
+   }
+  },
+  {
    "name": "a rev that is no count is 0",
    "raw": {
     "v": 1,
@@ -2694,8 +2847,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -2728,6 +2880,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -2810,8 +2964,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -2844,6 +2997,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -2930,8 +3085,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -2964,6 +3118,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -3030,8 +3186,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -3140,8 +3295,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -3174,6 +3328,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -3240,8 +3396,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -3351,8 +3506,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -3385,6 +3539,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -3451,8 +3607,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -3561,8 +3716,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -3595,6 +3749,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -3661,8 +3817,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -3787,8 +3942,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -3821,6 +3975,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -3887,8 +4043,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -3996,8 +4151,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -4030,6 +4184,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -4096,8 +4252,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -4205,8 +4360,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -4239,6 +4393,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -4305,8 +4461,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -4414,8 +4569,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -4448,6 +4602,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -4514,8 +4670,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -4649,8 +4804,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -4683,6 +4837,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -4749,8 +4905,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -4858,8 +5013,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -4892,6 +5046,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -4958,8 +5114,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -5067,8 +5222,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -5101,6 +5255,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -5167,8 +5323,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -5274,8 +5429,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -5308,6 +5462,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -5374,8 +5530,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -5484,8 +5639,7 @@
        "crew": "full",
        "sitesmachines": "full",
        "machinecontrol": "full",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "alertrules.grouping": "full",
        "alertrules.templates": "full",
        "aisettings": "full",
@@ -5518,6 +5672,8 @@
        "sitesmachines.structure": true,
        "playbooks.configure": true,
        "playbooks.automatic": true,
+       "alertrules.personal": true,
+       "alertrules.everyone": true,
        "alertrules.export": true,
        "ai.jobs": true
       },
@@ -5584,8 +5740,7 @@
        "value": "view",
        "losses": "view",
        "users": "view",
-       "alertrules.default": "full",
-       "alertrules.custom": "full",
+       "alertrules": "full",
        "aisettings": "view",
        "config": "view"
       },
@@ -5689,8 +5844,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -5723,6 +5877,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -5753,8 +5909,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -5787,6 +5942,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -5849,8 +6006,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -5890,8 +6046,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -5924,6 +6079,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -5957,8 +6114,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -6008,8 +6164,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -6059,8 +6214,7 @@
      "crew": "hidden",
      "sitesmachines": "view",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -6106,8 +6260,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -6151,8 +6304,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -6196,8 +6348,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -6258,8 +6409,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -6293,8 +6443,7 @@
      "ai.relations": "full",
      "reports": "full",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -6329,8 +6478,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "view",
@@ -6349,8 +6497,341 @@
      "reports.edit": true,
      "reports.schedule": true,
      "reports.settings": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true
     }
+   }
+  },
+  {
+   "name": "U-248: D Full -> Alarm rules Full (every action)",
+   "role": {
+    "id": "r_m1",
+    "perms": {
+     "alertrules.default": "full",
+     "alertrules.custom": "hidden"
+    }
+   },
+   "expect": {
+    "unrestricted": false,
+    "pages": {
+     "sites": "hidden",
+     "machines": "hidden",
+     "alarms": "hidden",
+     "andon": "hidden",
+     "spc": "hidden",
+     "dashboards": "hidden",
+     "playbooks": "hidden",
+     "stopreasons": "hidden",
+     "analyzer": "hidden",
+     "ai.forecast": "hidden",
+     "ai.anomalies": "hidden",
+     "ai.maintenance": "hidden",
+     "ai.relations": "hidden",
+     "reports": "hidden",
+     "energy": "hidden",
+     "value": "hidden",
+     "losses": "hidden",
+     "users": "hidden",
+     "crew": "hidden",
+     "sitesmachines": "hidden",
+     "machinecontrol": "hidden",
+     "alertrules": "full",
+     "alertrules.grouping": "hidden",
+     "alertrules.templates": "hidden",
+     "aisettings": "hidden",
+     "config": "hidden",
+     "licence": "hidden"
+    },
+    "actions": {
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
+     "alertrules.export": true
+    },
+    "manageRoles": false
+   }
+  },
+  {
+   "name": "U-248: C Full, D View with Export -> View + personal + everyone + export",
+   "role": {
+    "id": "r_m2",
+    "perms": {
+     "alertrules.default": "view",
+     "alertrules.custom": "full"
+    },
+    "actions": {
+     "alertrules.export": true
+    }
+   },
+   "expect": {
+    "unrestricted": false,
+    "pages": {
+     "sites": "hidden",
+     "machines": "hidden",
+     "alarms": "hidden",
+     "andon": "hidden",
+     "spc": "hidden",
+     "dashboards": "hidden",
+     "playbooks": "hidden",
+     "stopreasons": "hidden",
+     "analyzer": "hidden",
+     "ai.forecast": "hidden",
+     "ai.anomalies": "hidden",
+     "ai.maintenance": "hidden",
+     "ai.relations": "hidden",
+     "reports": "hidden",
+     "energy": "hidden",
+     "value": "hidden",
+     "losses": "hidden",
+     "users": "hidden",
+     "crew": "hidden",
+     "sitesmachines": "hidden",
+     "machinecontrol": "hidden",
+     "alertrules": "view",
+     "alertrules.grouping": "hidden",
+     "alertrules.templates": "hidden",
+     "aisettings": "hidden",
+     "config": "hidden",
+     "licence": "hidden"
+    },
+    "actions": {
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
+     "alertrules.export": true
+    },
+    "manageRoles": false
+   }
+  },
+  {
+   "name": "U-248: C Full, D Hidden -> View + personal + everyone (no export)",
+   "role": {
+    "id": "r_m3",
+    "perms": {
+     "alertrules.custom": "full"
+    },
+    "actions": {
+     "alertrules.export": true
+    }
+   },
+   "expect": {
+    "unrestricted": false,
+    "pages": {
+     "sites": "hidden",
+     "machines": "hidden",
+     "alarms": "hidden",
+     "andon": "hidden",
+     "spc": "hidden",
+     "dashboards": "hidden",
+     "playbooks": "hidden",
+     "stopreasons": "hidden",
+     "analyzer": "hidden",
+     "ai.forecast": "hidden",
+     "ai.anomalies": "hidden",
+     "ai.maintenance": "hidden",
+     "ai.relations": "hidden",
+     "reports": "hidden",
+     "energy": "hidden",
+     "value": "hidden",
+     "losses": "hidden",
+     "users": "hidden",
+     "crew": "hidden",
+     "sitesmachines": "hidden",
+     "machinecontrol": "hidden",
+     "alertrules": "view",
+     "alertrules.grouping": "hidden",
+     "alertrules.templates": "hidden",
+     "aisettings": "hidden",
+     "config": "hidden",
+     "licence": "hidden"
+    },
+    "actions": {
+     "alertrules.personal": true,
+     "alertrules.everyone": true
+    },
+    "manageRoles": false
+   }
+  },
+  {
+   "name": "U-248: D View without Export, C View -> View, no action",
+   "role": {
+    "id": "r_m4",
+    "perms": {
+     "alertrules.default": "view",
+     "alertrules.custom": "view"
+    }
+   },
+   "expect": {
+    "unrestricted": false,
+    "pages": {
+     "sites": "hidden",
+     "machines": "hidden",
+     "alarms": "hidden",
+     "andon": "hidden",
+     "spc": "hidden",
+     "dashboards": "hidden",
+     "playbooks": "hidden",
+     "stopreasons": "hidden",
+     "analyzer": "hidden",
+     "ai.forecast": "hidden",
+     "ai.anomalies": "hidden",
+     "ai.maintenance": "hidden",
+     "ai.relations": "hidden",
+     "reports": "hidden",
+     "energy": "hidden",
+     "value": "hidden",
+     "losses": "hidden",
+     "users": "hidden",
+     "crew": "hidden",
+     "sitesmachines": "hidden",
+     "machinecontrol": "hidden",
+     "alertrules": "view",
+     "alertrules.grouping": "hidden",
+     "alertrules.templates": "hidden",
+     "aisettings": "hidden",
+     "config": "hidden",
+     "licence": "hidden"
+    },
+    "actions": {},
+    "manageRoles": false
+   }
+  },
+  {
+   "name": "U-248: D Hidden (an Export tick stored with it does not count), C View -> View, no export",
+   "role": {
+    "id": "r_m5",
+    "perms": {
+     "alertrules.default": "hidden",
+     "alertrules.custom": "view"
+    },
+    "actions": {
+     "alertrules.export": true
+    }
+   },
+   "expect": {
+    "unrestricted": false,
+    "pages": {
+     "sites": "hidden",
+     "machines": "hidden",
+     "alarms": "hidden",
+     "andon": "hidden",
+     "spc": "hidden",
+     "dashboards": "hidden",
+     "playbooks": "hidden",
+     "stopreasons": "hidden",
+     "analyzer": "hidden",
+     "ai.forecast": "hidden",
+     "ai.anomalies": "hidden",
+     "ai.maintenance": "hidden",
+     "ai.relations": "hidden",
+     "reports": "hidden",
+     "energy": "hidden",
+     "value": "hidden",
+     "losses": "hidden",
+     "users": "hidden",
+     "crew": "hidden",
+     "sitesmachines": "hidden",
+     "machinecontrol": "hidden",
+     "alertrules": "view",
+     "alertrules.grouping": "hidden",
+     "alertrules.templates": "hidden",
+     "aisettings": "hidden",
+     "config": "hidden",
+     "licence": "hidden"
+    },
+    "actions": {},
+    "manageRoles": false
+   }
+  },
+  {
+   "name": "U-248: neither -> Hidden",
+   "role": {
+    "id": "r_m6",
+    "perms": {
+     "sites": "view"
+    }
+   },
+   "expect": {
+    "unrestricted": false,
+    "pages": {
+     "sites": "view",
+     "machines": "hidden",
+     "alarms": "hidden",
+     "andon": "hidden",
+     "spc": "hidden",
+     "dashboards": "hidden",
+     "playbooks": "hidden",
+     "stopreasons": "hidden",
+     "analyzer": "hidden",
+     "ai.forecast": "hidden",
+     "ai.anomalies": "hidden",
+     "ai.maintenance": "hidden",
+     "ai.relations": "hidden",
+     "reports": "hidden",
+     "energy": "hidden",
+     "value": "hidden",
+     "losses": "hidden",
+     "users": "hidden",
+     "crew": "hidden",
+     "sitesmachines": "hidden",
+     "machinecontrol": "hidden",
+     "alertrules": "hidden",
+     "alertrules.grouping": "hidden",
+     "alertrules.templates": "hidden",
+     "aisettings": "hidden",
+     "config": "hidden",
+     "licence": "hidden"
+    },
+    "actions": {},
+    "manageRoles": false
+   }
+  },
+  {
+   "name": "U-248: a stored Alarm rules level wins over the old rows (its own ticks)",
+   "role": {
+    "id": "r_m7",
+    "perms": {
+     "alertrules": "view",
+     "alertrules.default": "full"
+    },
+    "actions": {
+     "alertrules.personal": true
+    }
+   },
+   "expect": {
+    "unrestricted": false,
+    "pages": {
+     "sites": "hidden",
+     "machines": "hidden",
+     "alarms": "hidden",
+     "andon": "hidden",
+     "spc": "hidden",
+     "dashboards": "hidden",
+     "playbooks": "hidden",
+     "stopreasons": "hidden",
+     "analyzer": "hidden",
+     "ai.forecast": "hidden",
+     "ai.anomalies": "hidden",
+     "ai.maintenance": "hidden",
+     "ai.relations": "hidden",
+     "reports": "hidden",
+     "energy": "hidden",
+     "value": "hidden",
+     "losses": "hidden",
+     "users": "hidden",
+     "crew": "hidden",
+     "sitesmachines": "hidden",
+     "machinecontrol": "hidden",
+     "alertrules": "view",
+     "alertrules.grouping": "hidden",
+     "alertrules.templates": "hidden",
+     "aisettings": "hidden",
+     "config": "hidden",
+     "licence": "hidden"
+    },
+    "actions": {
+     "alertrules.personal": true
+    },
+    "manageRoles": false
    }
   },
   {
@@ -6379,8 +6860,7 @@
      "value": "view",
      "losses": "view",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -6415,8 +6895,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "view",
@@ -6435,6 +6914,8 @@
      "reports.edit": true,
      "reports.schedule": true,
      "reports.settings": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true
     }
    }
@@ -6573,8 +7054,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -6607,6 +7087,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -6708,8 +7190,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -6742,6 +7223,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -6772,8 +7255,7 @@
      "value": "view",
      "losses": "view",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -6882,8 +7364,7 @@
      "value": "view",
      "losses": "view",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -7133,8 +7614,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -7167,6 +7647,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -7791,8 +8273,7 @@
      "value": "view",
      "losses": "view",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -7897,8 +8378,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -7931,6 +8411,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -7973,8 +8455,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -8007,6 +8488,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -8049,8 +8532,7 @@
       "crew": "full",
       "sitesmachines": "full",
       "machinecontrol": "full",
-      "alertrules.default": "full",
-      "alertrules.custom": "full",
+      "alertrules": "full",
       "alertrules.grouping": "full",
       "alertrules.templates": "full",
       "aisettings": "full",
@@ -8083,6 +8565,8 @@
       "sitesmachines.structure": true,
       "playbooks.configure": true,
       "playbooks.automatic": true,
+      "alertrules.personal": true,
+      "alertrules.everyone": true,
       "alertrules.export": true,
       "ai.jobs": true
      },
@@ -8536,8 +9020,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -8570,6 +9053,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -8604,8 +9089,7 @@
      "value": "view",
      "losses": "view",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -8668,8 +9152,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -8703,8 +9186,7 @@
      "ai.relations": "full",
      "reports": "full",
      "users": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "aisettings": "view",
      "config": "view"
     },
@@ -8760,8 +9242,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",
@@ -8854,8 +9335,7 @@
      "crew": "full",
      "sitesmachines": "full",
      "machinecontrol": "full",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "full",
      "alertrules.templates": "full",
      "aisettings": "full",
@@ -8888,6 +9368,8 @@
      "sitesmachines.structure": true,
      "playbooks.configure": true,
      "playbooks.automatic": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "ai.jobs": true
     },
@@ -8930,8 +9412,7 @@
      "crew": "full",
      "sitesmachines": "view",
      "machinecontrol": "view",
-     "alertrules.default": "full",
-     "alertrules.custom": "full",
+     "alertrules": "full",
      "alertrules.grouping": "view",
      "alertrules.templates": "view",
      "aisettings": "view",
@@ -8954,6 +9435,8 @@
      "reports.edit": true,
      "reports.schedule": true,
      "reports.settings": true,
+     "alertrules.personal": true,
+     "alertrules.everyone": true,
      "alertrules.export": true,
      "losses.reason": true,
      "losses.override": true,
@@ -8989,8 +9472,7 @@
      "crew": "hidden",
      "sitesmachines": "hidden",
      "machinecontrol": "hidden",
-     "alertrules.default": "hidden",
-     "alertrules.custom": "hidden",
+     "alertrules": "hidden",
      "alertrules.grouping": "hidden",
      "alertrules.templates": "hidden",
      "aisettings": "hidden",

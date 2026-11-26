@@ -150,8 +150,17 @@ export const CATALOGUE: CatalogueRow[] = [
     levels: HVF,
     actions: [A('playbooks.configure', 'Set up control points, approvals and Verify connection'), A('playbooks.automatic', 'Switch automatic writes on')],
   },
-  { key: 'alertrules.default', label: 'Default rules', section: 'ADMIN', parent: 'Alarm rules', states: ['alert_management'], levels: HVF, actions: [A('alertrules.export', 'Export alarm rules')] },
-  { key: 'alertrules.custom', label: 'Custom rules', section: 'ADMIN', parent: 'Alarm rules', states: ['custom_alert'], levels: HVF, actions: [] },
+  // App U-248: ONE Alarm rules row (was Default rules 'alertrules.default' and Custom rules 'alertrules.custom'); the old
+  // state custom_alert stays a state of this row. A stored role with no level for it takes one from the old rows (MERGE)
+  {
+    key: 'alertrules',
+    label: 'Alarm rules',
+    section: 'ADMIN',
+    parent: 'Alarm rules',
+    states: ['alert_management', 'custom_alert'],
+    levels: HVF,
+    actions: [A('alertrules.personal', 'Add and change personal rules'), A('alertrules.everyone', 'Change rules that tell everyone'), A('alertrules.export', 'Export alarm rules')],
+  },
   // App UI round 3: the cascade tags (was Configuration > Alarms), the third tab of Alarm rules
   { key: 'alertrules.grouping', label: 'Alarm grouping', section: 'ADMIN', parent: 'Alarm rules', states: ['alarm_grouping'], levels: HVF, actions: [] },
   // App U-072: the texts of alarm notifications per channel, the fourth tab of Alarm rules
@@ -197,6 +206,48 @@ function withSplit<T extends Record<string, any>>(perms: T, ticks: Record<string
     }
   }
   return out;
+}
+// App U-248: rows merged from older ones. A stored role with no level for 'alertrules' takes it (and the ticks) from
+// 'alertrules.default' (D) and 'alertrules.custom' (C): D Full -> Full; C Full -> View + personal + everyone (+ export
+// when D was View with Export ticked); D or C not hidden -> View (+ export as before); neither -> Hidden. Old keys stay.
+const lvlOf = (v: unknown): Level => (typeof v === 'string' && has(RANK, v) ? (v as Level) : 'hidden');
+function mergeAlarmRules(perms: Record<string, any>, ticks: Record<string, any>): { level: Level; ticks: Record<string, true> } {
+  const d = lvlOf(perms['alertrules.default']);
+  const c = lvlOf(perms['alertrules.custom']);
+  const t: Record<string, true> = {};
+  const ex = d === 'view' && ticks['alertrules.export'] === true;
+  if (d === 'full') return { level: 'full', ticks: t };
+  if (c === 'full') {
+    t['alertrules.personal'] = true;
+    t['alertrules.everyone'] = true;
+    if (ex) t['alertrules.export'] = true;
+    return { level: 'view', ticks: t };
+  }
+  if (d !== 'hidden' || c !== 'hidden') {
+    if (ex) t['alertrules.export'] = true;
+    return { level: 'view', ticks: t };
+  }
+  return { level: 'hidden', ticks: t };
+}
+const MERGE: Record<string, { from: string[]; ticks: string[]; fn: typeof mergeAlarmRules }> = {
+  alertrules: { from: ['alertrules.default', 'alertrules.custom'], ticks: ['alertrules.personal', 'alertrules.everyone', 'alertrules.export'], fn: mergeAlarmRules },
+};
+/** { perms, ticks } with the split rows (App U-120) and the merged rows (App U-248) filled in; the inputs are not changed. */
+export function upgrade<T extends Record<string, any>>(perms: T, ticks: Record<string, any> | undefined): { perms: T; ticks: Record<string, any> } {
+  const tk = ticks || {};
+  let p = withSplit(perms, tk);
+  let t: Record<string, any> = tk;
+  for (const k of Object.keys(MERGE)) {
+    if (has(p, k) && has(RANK, p[k])) continue;
+    if (!MERGE[k].from.some((f) => has(p, f))) continue; // none of the old rows stored: nothing to take (hidden)
+    const m = MERGE[k].fn(p, tk);
+    if (p === perms) p = { ...perms };
+    (p as Record<string, any>)[k] = m.level;
+    t = { ...t };
+    for (const a of MERGE[k].ticks) delete t[a];
+    for (const a of Object.keys(m.ticks)) t[a] = true;
+  }
+  return { perms: p, ticks: t };
 }
 export const RESERVED = ['admin', 'customer admin', 'administrator', 'user', 'viewer'];
 const LEGACY_ADMIN = ['admin', 'customer admin', 'administrator'];
@@ -252,8 +303,7 @@ export function TEMPLATES(): Role[] {
   const op: Record<string, Level> = {};
   for (const r of CATALOGUE) if (r.section !== 'ADMIN') sup[r.key] = 'view';
   for (const k of ['alarms', 'andon', 'ai.relations', 'reports']) sup[k] = 'full';
-  sup['alertrules.default'] = 'full';
-  sup['alertrules.custom'] = 'full';
+  sup.alertrules = 'full'; // App U-248 (was Default rules and Custom rules at Full)
   sup['alertrules.grouping'] = 'view'; // a plant-wide setting: as it was under Configuration (view)
   sup['alertrules.templates'] = 'view'; // App U-072: plant-wide too
   sup.sitesmachines = 'view'; // App U-070: Supervisor = View
@@ -297,15 +347,15 @@ function cleanRole(r: any, w: string[]): Role | null {
       if (has(ACTION, a)) actions[a] = true;
       else warn(w, 'action.unknown');
     }
-  const split = withSplit(perms, actions); // App U-120
+  const up = upgrade(perms, actions); // App U-120, U-248
   return {
     id: r.id,
     name: typeof r.name === 'string' ? r.name : r.id,
     builtIn: r.id === 'admin' || r.id === 'viewer',
     locked: r.id === 'admin',
     desc: typeof r.desc === 'string' ? r.desc : '',
-    perms: split,
-    actions,
+    perms: up.perms,
+    actions: up.ticks as Record<string, true>,
     manageRoles: r.manageRoles === true,
     defaultScope: scopeOf(r.defaultScope, w),
   };
@@ -313,8 +363,9 @@ function cleanRole(r: any, w: string[]): Role | null {
 /** The catalogue rows a stored role has no level for and that are newer than the role system (S14); [] for a built-in role. */
 export function newKeys(r: { id?: string | null; builtIn?: boolean; perms?: unknown; actions?: unknown } | null | undefined): string[] {
   if (!r || (r.builtIn === true && (r.id === 'admin' || r.id === 'viewer'))) return [];
-  const perms: Record<string, unknown> = withSplit(isObj(r.perms) ? r.perms : {}, isObj(r.actions) ? r.actions : {}); // App U-120
-  return CATALOGUE.filter((row) => !BASE[row.key] && !(has(perms, row.key) && has(RANK, perms[row.key] as string))).map((row) => row.key);
+  const perms: Record<string, unknown> = upgrade(isObj(r.perms) ? r.perms : {}, isObj(r.actions) ? r.actions : {}).perms; // App U-120, U-248
+  // App U-248: a MERGE row is made of first-catalogue rows, never new
+  return CATALOGUE.filter((row) => !BASE[row.key] && !has(MERGE, row.key) && !(has(perms, row.key) && has(RANK, perms[row.key] as string))).map((row) => row.key);
 }
 const builtinStore = (w: string[]): Store => ({ v: 1, rev: 0, roles: BUILTINS(), source: 'builtins', warnings: w });
 
@@ -399,8 +450,9 @@ export function effective(r: Role | 'unrestricted' | { unrestricted?: boolean } 
     return { unrestricted: true, pages, actions, manageRoles: true };
   }
   const rr: any = r;
-  const ticks = rr && isObj(rr.actions) ? rr.actions : {};
-  const perms = withSplit(rr && isObj(rr.perms) ? rr.perms : {}, ticks); // App U-120
+  const up = upgrade(rr && isObj(rr.perms) ? rr.perms : {}, rr && isObj(rr.actions) ? rr.actions : {}); // App U-120, U-248
+  const perms = up.perms;
+  const ticks = up.ticks;
   for (const row of CATALOGUE) {
     let lvl: Level = has(perms, row.key) && has(RANK, perms[row.key]) ? perms[row.key] : 'hidden';
     if (row.levels.indexOf(lvl) < 0) lvl = maxLevel(row);
