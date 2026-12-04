@@ -52,7 +52,11 @@ const BASES = {
   imex_sites_page: '2026-10-16T08:00:15',
   // andon: 28 Oct a developer fixed the template dropdown (keeps the chosen template) on top of our 08:21 push
   imex_andon: '2026-10-28T08:21:18',
-  imex_side_menu: '2026-10-12T21:18:11', imex_page_header: '2026-10-09T13:10:59', imex_v5_alert_history_page: '2026-10-09T10:38:55',
+  imex_side_menu: '2026-10-12T21:18:11', imex_page_header: '2026-10-09T13:10:59',
+  // the developers' v5 alert history page: v43 (26 Nov 2026 15:55:31 UTC, ai@imex.com) is the server version the UI repo's
+  // copy matches (read 4 Dec 2026, App UI U-274: identical but for one comment and the generated library wrapper), so any
+  // later server edit is merged on top of it
+  imex_v5_alert_history_page: '2026-11-26T15:55:31',
 };
 const TEXT = ['controllerScript', 'templateHtml', 'templateCss'];
 const JSONISH = ['settingsSchema', 'dataKeySettingsSchema', 'latestDataKeySettingsSchema', 'defaultConfig', 'resources', 'sizeX', 'sizeY', 'type', 'settingsForm', 'dataKeySettingsForm', 'latestDataKeySettingsForm', 'settingsDirective', 'dataKeySettingsDirective', 'latestDataKeySettingsDirective', 'hasBasicMode', 'basicModeDirective'];
